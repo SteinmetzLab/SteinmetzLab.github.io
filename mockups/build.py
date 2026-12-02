@@ -633,6 +633,10 @@ def render(template: str, name: str = "a-signal.html", deploy: bool = False) -> 
     s = s.replace("{{NP2_UNITS}}", f'{np2["n_units"]:,}')
     s = s.replace("{{NP2_WINDOW}}", str(int(np2["window_s"])))
     s = s.replace("{{NP2_DEEPEST}}", f'{max(u["d"] for u in np2["units"]):,.0f}')
+    # The homepage raster: counts come from its data file so the copy cannot drift from it.
+    rmeta = json.loads((ASSETS / "raster_b64.json").read_text(encoding="utf-8"))["meta"]
+    s = s.replace("{{RASTER_UNITS}}", str(rmeta["n_neurons"]))
+    s = s.replace("{{RASTER_SECONDS}}", str(int(rmeta["duration_s"])))
     s = s.replace("{{RESOURCES}}", resources_html())
     s = s.replace("{{PEOPLE_BY_GROUP}}", people_by_group())
     s = s.replace("{{ALUMNI}}", alumni_html())

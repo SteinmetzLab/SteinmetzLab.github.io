@@ -1,4 +1,4 @@
-<title>1,745 neurons &mdash; Steinmetz Lab</title>
+<title>{{NP2_UNITS}} neurons &mdash; Steinmetz Lab</title>
 
 <style>
 {{PARTIAL:a-base.css}}
@@ -11,9 +11,9 @@
 
 /* ---- the wall -----------------------------------------------------------
    A tall spacer sets the scroll distance -- one row per neuron, at the same
-   spacing the 141-neuron panel uses -- while the canvas stays stuck to the
+   spacing the homepage raster panel uses -- while the canvas stays stuck to the
    viewport and draws only the rows currently in front of you. Drawing all
-   1,745 rows into one canvas would be ~6,000 px tall and redraw every frame. */
+   4,000-odd rows into one canvas would be ~15,000 px tall and redraw every frame. */
 .wall { position: relative; }
 .wall__stick {
   position: sticky;
@@ -41,10 +41,11 @@
 }
 .wall__hud b { color: var(--di); font-weight: 400; font-variant-numeric: tabular-nums; }
 
-/* a fixed key, so you always know which probe and shank you are looking at */
+/* a fixed key, so you always know which probe and shank you are looking at. Clear of the
+   fixed site header (4.25rem), which otherwise sits on top of its first rows. */
 .wall__key {
   position: absolute;
-  left: 1.25rem; top: 1.25rem;
+  left: 1.25rem; top: 5.5rem;
   display: grid;
   gap: 0.3125rem;
   font: 400 0.75rem/1 var(--label);
@@ -79,9 +80,9 @@
       <p class="eyebrow pcb--on">One recording<span class="trace"></span></p>
       <h1 class="display">{{NP2_UNITS}} neurons at once</h1>
       <p class="lede">
-        Three Neuropixels 2.0 Quad-Base probes, twelve shanks, 4,608 recording sites in one
+        Seven Neuropixels 2.0 Quad-Base probes, 28 shanks, 10,752 recording sites in one
         mouse. Every neuron that passed quality control is drawn below, at the same spacing
-        as the 141-neuron panel on the front page. Keep scrolling.
+        as the {{RASTER_UNITS}}-neuron panel on the front page. Keep scrolling.
       </p>
     </div>
   </section>
@@ -93,8 +94,8 @@
       <div class="wall__scrollcue" id="wallCue">Scroll</div>
       <div class="wall__hud">
         <span>Neurons <b id="wallRange">1&ndash;1</b> of {{NP2_UNITS}}</span>
-        <span>Probe <b id="wallProbe">0</b> &middot; shank <b id="wallShank">0</b></span>
-        <span>Depth <b id="wallDepth">0</b> &micro;m</span>
+        <span>Probe <b id="wallProbe">1</b> &middot; shank <b id="wallShank">0</b></span>
+        <span><b id="wallDepth">0</b> &micro;m from tip</span>
         <span><b id="wallTime">0.0</b> s</span>
       </div>
     </div>
@@ -106,19 +107,19 @@
       <h2 class="display">Every dot is one action potential</h2>
     </div>
     <p class="lede" data-reveal>
-      {{NP2_UNITS}} neurons, recorded simultaneously for {{NP2_WINDOW}} seconds, sorted with
-      Kilosort 4 and filtered to units with a firing rate above 0.1 spikes/s, an amplitude
-      above 50&nbsp;&micro;V, and a clean refractory period.
+      {{NP2_UNITS}} neurons recorded simultaneously, shown here for {{NP2_WINDOW}} seconds of one
+      session. Sorted with Kilosort 4 and filtered to units with a firing rate above
+      0.1 spikes/s, an amplitude above 50&nbsp;&micro;V, and a clean refractory period.
     </p>
     <p class="figcap" data-reveal style="margin-top:1.25rem">
-      Subject KM_077, 24&nbsp;May&nbsp;2026. Color marks the probe &mdash; teal, salmon and
-      gray &mdash; and the four shades within each mark its four shanks. Neurons are ordered
-      by probe, then shank, then depth, so scrolling walks down one shank at a time from the
-      surface of the brain to {{NP2_DEEPEST}}&nbsp;&micro;m. Probe&nbsp;00 was drift-corrected
-      with DREDge before sorting.
+      Subject FD_016, 13&nbsp;November&nbsp;2026. Each probe has its own color. Neurons are
+      ordered by probe, then shank, then position along the shank, so scrolling walks down
+      one shank at a time, from the top of the recorded span toward the tip. This stretch of
+      the recording was chosen as the least synchronized in the session, when neurons fire
+      most independently of one another.
     </p>
     <p class="meta" style="margin-top:1.5rem">
-      <a href="{{HOME}}#spikes" style="color:var(--accent)">Back to the 141-neuron panel</a>
+      <a href="{{HOME}}#spikes" style="color:var(--accent)">Back to the {{RASTER_UNITS}}-neuron panel</a>
     </p>
   </section>
 </main>
@@ -138,7 +139,7 @@
 (() => {
   const cv = document.getElementById('wallCv');
   const wall = document.getElementById('wall');
-  const ROW = 3.4;                 // px per neuron, matching the 141-neuron panel
+  const ROW = 3.4;                 // px per neuron
   const SPAN_S = 8;                // seconds across the canvas width
   const SPEED = 1;                 // seconds of data per second of wall clock
   const WIN_MS = NP2.window_s * 1000;
@@ -163,35 +164,33 @@
     depth: el('wallDepth'), time: el('wallTime'), cue: el('wallCue'),
   };
 
-  /* ---- color: one family per probe, one shade per shank ----------------- */
+  /* ---- color: one per probe, every shank the same, as in the talk movie -- */
   const hex = (s) => {
     s = s.trim().replace('#', '');
     if (s.length === 3) s = s.split('').map((c) => c + c).join('');
     const n = parseInt(s, 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
+  // Seven hues picked for the Breaking Barriers movie to stay distinct on the dark ground,
+  // under simulated color blindness too. The first two are the palette's own accents.
+  const EXTRA = ['#4ea8ff', '#f2c14e', '#b07cff', '#a4d65e', '#ff5fa2'];
   let SHADES = [];
   function buildShades() {
     const cs = getComputedStyle(document.documentElement);
-    const base = [
-      hex(cs.getPropertyValue('--accent') || '#14b899'),     // probe 00: teal
-      hex(cs.getPropertyValue('--accent-2') || '#ff6f4e'),   // probe 01: salmon
-      hex(cs.getPropertyValue('--di-2') || '#9fb0ad'),       // probe 02: gray
-    ];
-    // brightest shank first, so shank 0 reads as the "top" of each family
-    const f = [1.0, 0.78, 0.58, 0.42];
-    SHADES = base.map((rgb) => f.map((k) => `rgb(${rgb.map((c) =>
-      Math.round(c * k + 255 * (1 - k) * 0.06)).join(' ')})`));
+    const base = [cs.getPropertyValue('--accent') || '#14b899',
+                  cs.getPropertyValue('--accent-2') || '#ff6f4e', ...EXTRA];
+    const nProbes = Math.max(...NP2.units.map((u) => u.p)) + 1;
+    // SHADES[probe][shank], kept two-level so the draw loop is unchanged
+    SHADES = Array.from({ length: nProbes }, (_, p) =>
+      Array(4).fill(`rgb(${hex(base[p % base.length]).join(' ')})`));
   }
   buildShades();
   SL.onPalette(buildShades);
 
   const key = document.getElementById('wallKey');
   const drawKey = () => {
-    key.innerHTML = ['00', '01', '02'].map((p, i) =>
-      `<div><span>probe ${p}</span>` +
-      SHADES[i].map((c) => `<i style="background:${c}"></i>`).join('') +
-      '</div>').join('');
+    key.innerHTML = SHADES.map((sh, i) =>
+      `<div><span>Probe ${i + 1}</span><i style="background:${sh[0]}"></i></div>`).join('');
   };
   drawKey();
   SL.onPalette(drawKey);
@@ -265,11 +264,12 @@
     const m0 = NP2.units[first];
     out.range.textContent = `${(first + 1).toLocaleString('en-US')}–` +
       `${(first + nRows).toLocaleString('en-US')}`;
-    out.probe.textContent = String(m0.p).padStart(2, '0');
+    out.probe.textContent = m0.p + 1;
     out.shank.textContent = m0.s;
     out.depth.textContent = Math.round(m0.d).toLocaleString('en-US');
     out.time.textContent = (t0 / 1000).toFixed(1);
-    out.cue.style.opacity = first > 4 ? '0' : '';
+    // visibility, not opacity: the cue's pulse animation owns opacity and would override it
+    out.cue.style.visibility = first > 4 ? 'hidden' : '';
   }
 
   function tick(ts) {

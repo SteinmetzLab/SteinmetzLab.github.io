@@ -10,6 +10,15 @@ because at ~12 spikes/s the typical gap is well under 128 ms, so most spikes cos
 The JSON carries per-unit metadata only, so it can be inlined in the page.
 
 Usage:  python tools/make_np2.py [window_seconds]
+
+Source since 2026-12-02: FD_016 2026-11-13/1, seven NP2.0 Quad probes (28 shanks), 4,325 units
+passing QC (`pass_rescued`), exported by export_fd016.py in
+D:\Dropbox\presentations6-11-20_BreakingBarriersasterMovie (window starts at Timeline
+1102 s, the least synchronized 80 s of the session; same window as that folder's talk movie).
+The export lives in D:	emp, so re-run export_fd016.py there if it has been cleared. Before
+that, this read KM_077 2026-05-24 (3 probes, 1,745 units) from D:/temp/np2web/units.npz.
+
+The window is capped at 65 s: the page decodes spike times into a Uint16Array of ms.
 """
 import json
 import sys
@@ -17,10 +26,11 @@ from pathlib import Path
 
 import numpy as np
 
-SRC = Path(r"D:/temp/np2web/units.npz")
+SRC = Path(r"D:/temp/fd016_raster/units.npz")
 OUT_BIN = Path(__file__).resolve().parent.parent / "static" / "np2_spikes.bin"
 OUT_JSON = Path(__file__).resolve().parent.parent / "assets" / "np2_units.json"
-WINDOW_S = float(sys.argv[1]) if len(sys.argv) > 1 else 30.0
+WINDOW_S = float(sys.argv[1]) if len(sys.argv) > 1 else 60.0
+assert WINDOW_S * 1000 < 65536, "the page stores times as uint16 ms"
 
 
 def varint(v, out):
@@ -63,12 +73,12 @@ def main():
     OUT_BIN.write_bytes(bytes(blob))
 
     units = [{"p": int(probe[u]), "s": int(shank[u]), "d": round(float(depth[u]), 1),
-              "a": round(float(meta[u, 3]), 1), "n": int(counts[u])} for u in order]
+              "n": int(counts[u])} for u in order]
     OUT_JSON.write_text(json.dumps({
-        "_comment": ("QC-passing units from the NP2.0 Quad recording (KM_077, 2026-05-24), "
-                     "in display order. Spike times live in static/np2_spikes.bin. "
-                     "p/s = probe/shank, d = depth in um, a = amplitude in uV, "
-                     "n = spikes in the window."),
+        "_comment": ("QC-passing units from the NP2.0 Quad recording (FD_016, 2026-11-13, "
+                     "Timeline 1102 s onward), in display order. Spike times live in "
+                     "static/np2_spikes.bin. p/s = probe/shank (0-based), d = um along the "
+                     "shank from the tip end, n = spikes in the window."),
         "window_s": WINDOW_S, "n_units": len(units),
         "n_spikes": int(counts.sum()), "units": units,
     }, separators=(",", ":")), encoding="utf-8")
@@ -79,6 +89,7 @@ def main():
     print(f"  {OUT_JSON.name}: {OUT_JSON.stat().st_size/1024:.0f} KB")
     print(f"  depth range {depth.min():.0f}-{depth.max():.0f} um, "
           f"{len(np.unique(probe))} probes x 4 shanks")
+    assert counts.sum() > 0 and (t_ms >= 0).all()
 
 
 if __name__ == "__main__":

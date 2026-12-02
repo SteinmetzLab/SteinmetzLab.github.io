@@ -2,7 +2,7 @@
    Steinmetz Lab mockups — shared rendering engine.
 
    Everything here runs on real recordings exported from the lab server:
-     · raster    141 simultaneously recorded neurons, 90 s, Neuropixels + Kilosort
+     · raster    one shank's simultaneously recorded neurons (tools/make_raster.py)
      · widefield 8 SVD components of dorsal-cortex calcium imaging, 900 frames @ 35 Hz
 
    Frames are rebuilt in the browser (dF/F = U · dV) rather than shipped as video,

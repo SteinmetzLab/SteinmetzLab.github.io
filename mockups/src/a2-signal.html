@@ -63,7 +63,7 @@
 
 {{PARTIAL:a-page.css}}
 
-/* The way through to the 1,745-neuron wall. It was a line of small print and nobody
+/* The way through to the big neuron wall (a2-array.html). It was a line of small print and nobody
    would have found it, so it gets the CTA treatment at a size above the section's
    other controls. Declared after a-page.css on purpose: .btn there sets the `font`
    shorthand, and at equal specificity the later rule is the one that wins. */
@@ -94,7 +94,7 @@
 
         </p>
         <p class="figcap">
-          Behind this text: <b>141 neurons recorded simultaneously</b>, 90 s of a
+          Behind this text: <b>{{RASTER_UNITS}} neurons recorded simultaneously</b>, {{RASTER_SECONDS}} s of a
           Neuropixels recording from our lab. Each mark is one spike; rows are sorted by
           depth along the probe.
         </p>
@@ -207,7 +207,7 @@
         <div class="viewport__stage viewport__stage--wide">
           <canvas id="spkRaster"></canvas>
           <div class="viewport__hud">
-            <span>141 neurons &middot; ordered by depth</span>
+            <span>{{RASTER_UNITS}} neurons &middot; ordered by depth</span>
             <span><b id="spkWin">0.0&ndash;8.0</b> s</span>
           </div>
         </div>
@@ -239,7 +239,7 @@
         <p style="margin-top:0.5rem">
           <a class="btn btn--more" href="{{ARRAY}}"
              aria-label="See a recent recording with {{NP2_UNITS}} neurons">
-            141 neurons not enough? Click!
+            {{RASTER_UNITS}} neurons not enough? Click!
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5h7.2L5.6 2.4 6.8 1.2 11 5.4 6.8 9.6 5.6 8.4 8.2 6H1z"/></svg>
           </a>
         </p>
