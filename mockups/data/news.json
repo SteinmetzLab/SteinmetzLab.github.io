@@ -2,12 +2,6 @@
  "_comment": "Lab news, newest first. Dates are YYYY-MM (a bare YYYY also works and sorts to the end of its year). Paper entries cover every 'selected' paper since 2019 in data/pubs.json; their months come from Crossref. 'kind' drives the label and filter: paper | award | lab. Keep notes to one short sentence.",
  "item": [
   {
-   "date": "2026-12",
-   "kind": "award",
-   "title": "Grace Sudarman has been awarded a Marshall Scholarship!",
-   "note": "The scholarship funds graduate study in the United Kingdom. Congratulations, Grace!"
-  },
-  {
    "date": "2026-08",
    "kind": "award",
    "title": "Alice Gettig and Rachel Yin have both received the Levinson Emerging Scholars Award!",
