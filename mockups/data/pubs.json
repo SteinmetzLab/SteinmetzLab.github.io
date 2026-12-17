@@ -2,6 +2,44 @@
 	"papers": [
 		{
 			"authors": [
+				"Saguy A",
+				"Yu H",
+				"Rai P",
+				"...",
+				"Miller KE",
+				"...",
+				"Roth N",
+				"...",
+				"Steinmetz NA",
+				"Paninski L",
+				"International Brain Laboratory"
+			],
+			"authors_short": [
+				"Saguy",
+				"Yu",
+				"Rai",
+				"...",
+				"Miller",
+				"...",
+				"Roth",
+				"...",
+				"Steinmetz",
+				"Paninski",
+				"International Brain Laboratory"
+			],
+			"title": "An electrophysiological atlas of the mouse brain",
+			"year": "2026",
+			"journal": "bioRxiv",
+			"link": "https://www.biorxiv.org/content/10.64898/2026.12.12.773144v1",
+			"tags": [
+				"preprint",
+				"IBL",
+				"neuropixels",
+				"brainwide"
+			]
+		},
+		{
+			"authors": [
 				"Hjort MM",
 				"Garrett ZQ",
 				"Gordon AG",
