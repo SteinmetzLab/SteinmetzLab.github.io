@@ -17,9 +17,27 @@
      "cite": "Shaker et al., Neuron, 2026"
     },
     {
+     "label": "Neuropixels Opto recordings",
+     "href": "https://doi.org/10.6084/m9.figshare.31271761",
+     "note": "optogenetic activation and inactivation in cortex",
+     "cite": "Lakunina et al., Nature Methods, 2026"
+    },
+    {
+     "label": "Macaque LGN and V1 recordings",
+     "href": "https://doi.org/10.6084/m9.figshare.31587391",
+     "note": "used to test the Sliding RP metric",
+     "cite": "Roth et al., bioRxiv, 2026"
+    },
+    {
      "label": "Neuropixels Ultra waveforms",
      "href": "https://npultra.steinmetzlab.net/",
      "note": "browse or download",
+     "cite": "Ye et al., Neuron, 2025"
+    },
+    {
+     "label": "Neuropixels Ultra with imposed brain motion",
+     "href": "https://dandiarchive.org/dandiset/000957",
+     "note": "NWB on DANDI",
      "cite": "Ye et al., Neuron, 2025"
     },
     {
@@ -29,10 +47,22 @@
      "cite": "International Brain Laboratory, Nature, 2025"
     },
     {
+     "label": "IBL reproducible electrophysiology",
+     "href": "https://docs.internationalbrainlab.org/notebooks_external/2024_data_release_repro_ephys.html",
+     "note": "same brain sites recorded across labs",
+     "cite": "International Brain Laboratory, eLife, 2025"
+    },
+    {
      "label": "Olfactory Pavlovian conditioning",
      "href": "https://doi.org/10.6084/m9.figshare.21365598",
      "note": "ephys + 2P",
      "cite": "Ottenheimer et al., eLife, 2023"
+    },
+    {
+     "label": "Widefield imaging and cortical inactivation",
+     "href": "https://doi.org/10.6084/m9.figshare.13008038",
+     "note": "visual decisions",
+     "cite": "Zatka-Haas et al., eLife, 2021"
     },
     {
      "label": "Neuropixels 2.0 with imposed brain motion",
