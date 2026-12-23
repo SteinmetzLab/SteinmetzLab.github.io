@@ -2,6 +2,41 @@
 	"papers": [
 		{
 			"authors": [
+				"Li AJ",
+				"Matveev P",
+				"Ye Z",
+				"Ladd AE",
+				"Bowen AJ",
+				"Opitz-Araya X",
+				"Ting JT",
+				"Steinmetz NA"
+			],
+			"authors_short": [
+				"Li",
+				"Matveev",
+				"Ye",
+				"Ladd",
+				"Bowen",
+				"Opitz-Araya",
+				"Ting",
+				"Steinmetz"
+			],
+			"title": "Dissociation of correlative and causal brain-wide interactions with a multiscale read-write system",
+			"year": "2026",
+			"journal": "bioRxiv",
+			"link": "https://www.biorxiv.org/content/10.64898/2026.12.21.775867v1",
+			"tags": [
+				"preprint",
+				"selected",
+				"widefield",
+				"optogenetics",
+				"neuropixels",
+				"cortex",
+				"brainwide"
+			]
+		},
+		{
+			"authors": [
 				"Saguy A",
 				"Yu H",
 				"Rai P",
