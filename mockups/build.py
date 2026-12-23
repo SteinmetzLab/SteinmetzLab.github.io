@@ -571,7 +571,7 @@ def news_latest(n: int = 3) -> str:
     return "\n      ".join(_news_item_html(it, with_kind=False) for it in _news_items()[:n])
 
 
-CV_PDF = "Steinmetz_CV_2026-08-11.pdf"
+CV_PDF = "Steinmetz_CV_2026-12-23.pdf"
 
 
 def family_links(name: str, deploy: bool = False) -> dict:
